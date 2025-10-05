@@ -1,66 +1,134 @@
 
+:root {
+    --primary-color: #023e8a;
+    --secondary-color: #0077b6;
+    --accent-color: #48cae4;
+    --light-bg-color: rgb(232, 251, 255);
+    --text-color: #333333;
+    --light-text-color: white;
+    --default-font: Arial, sans-serif;
+}
 
 body {
-    font-family:  Arial, sans-serif;
-    background-color: rgb(232, 251, 255);
-    margin: 30px;
+    font-family: var(--default-font); /* Ponemos la variable de root */
+    background-color: var(--light-bg-color); /* Ponemos la variable de root */
+    color: var(--text-color); /* Ponemos la variable de root */
+    margin: 0;
+    padding: 0;
 }
 
 
-#foto-perfil {  
-    border-radius: 10px;
-    border: 3px solid #023e8a;
+.ContenedorMain {
+    max-width: 1000px; /* Esto es para 1000 pixeles de ancho para todo el contenido de la pagina  */
+    margin: 20px auto; /* Esto es para darle tantito margen con los menus del header */
+    padding: 20px; /* Damos margen al contenido de adentro */
+    background-color: var(--light-text-color); /* Le damos un color blanco al fondo con la variable declarada en el root*/ 
+    border-radius: 10px; /* Ponemos las esquinas del contenedor redonditas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Esto es para el color afuera del contenedor (lo oscuro que se ve afuera del contenedor) */
+}
+
+
+.main-Layout-flex {
+    display: flex; /* Usamos flex para generar el layout como 2 columnas */
+    gap: 25px; /* Espacio que vamos a dejar entre las columnas */
+}
+
+.barraLateral {
+    flex: 1; /* abarca 1 parte del espacio disponible, esto para dejar mas espacio a nuestra biografia y educacion etc */
+}
+
+.main-contenido {
+    flex: 2; /* A este le ponemos 2 para darle mas espacio a los contenidos del curriculum */
+}
+
+#foto-perfil {
+    width: 150px;       /* Acomodamos el ancho y altura la de foto (parejos para darle el efecto de circulo )*/
+    height: 150px; 
+    border-radius: 50%; /* En esta linea la hacemos redonda */
+    border: 3px solid var(--primary-color); /* Le damos color al borde con 3 de grueso y el color de la variable de root */
+    float: left; /* La hacemos a la izquierda para darle margen al texto a la derecha */
+    margin-right: 15px; /* Aqui damos margen para los datos personales a la derecha */
+    margin-bottom: 10px;    /* Misma operacion pero con el margen de abajo */
+}
+
+header, footer {
+    text-align: center;     /* Centramos Header y footer */
+    padding: 15px;
+    background: var(--secondary-color); /* Ponemos la variable de root */
+    color: var(--light-text-color); /* Ponemos la variable de root */
+}
+
+header a {
+    color: var(--light-text-color); /* Ponemos la variable de root */
+    margin: 0 10px;
 }
 
 .titulo {
-    color: #023e8a;  
+    color: var(--primary-color);    /* Ponemos la variable de root */
     text-align: center;
 }
 
 .subtitulo {
-    color: #023e8a;  
+    color: var(--primary-color);    
     margin-top: 20px;
-    border-bottom: 2px solid #023e8a;
+    border-bottom: 2px solid var(--primary-color);
     padding-bottom: 5px;
 }
 
-
 a {
-    color: #0066cc;
+    color: var(--secondary-color);
     text-decoration: none;
 }
 
 a:hover {
     text-decoration: underline;
-}
+    color: var(--accent-color);
+}   
 
 ul {
-    padding-left: 30px;
+    padding-left: 0;
+    list-style-type: none; /* Le quitamos el estilo para hacer uno nosotros mismos */
+}
+
+ul li::before {
+    content: "*"; /* ponemos el asterisco para todas las listas */
+    color: var(--accent-color); 
+    margin-right: 10px;
+    font-weight: bold;
 }
 
 table {
     border-collapse: collapse;
-    width: 80%;
-    margin: 40px auto auto auto;
-    background: #fff;
+    width: 100%;
+    margin-top: 20px;
+    background: #ffffff;
 }
 
-th{
-    background: #48cae4;
-    color: rgb(255, 255, 255);
+th {
+    background: var(--accent-color);
+    color: var(--light-text-color);
 }
-
 
 table, th, td {
-    border: 1px solid #03045e;
-    padding: 8px;
+    border: 1px solid var(--primary-color);
+    padding: 10px;
     text-align: center;
+}
+
+
+tr:nth-child(even) {    /* Con esto a las filas pares se les va a poner otro color para que se vea mas bonito */
+    background-color: #f0f0f0;
 }
 
 footer {
-    text-align: center;
-    margin-top: 50px;
-    padding: 10px;
-    background: #0077b6;
-    color: white;
+    margin-top: 20px;
+    
+}
+
+#horario-img {
+    max-width: 100%; /* 100% para que abarque todo el contenedor */
+    height: auto;
+    
+    display: block; /* No dejamos que salga nada abajo de la foto */
+    margin: 20px auto; 
 }
